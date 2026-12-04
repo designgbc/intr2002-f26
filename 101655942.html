@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Hugo Lynch's personal index: a few favourite things.">
+    <title>Hugo Lynch — Personal Index No. 01</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --ink: #242323;
+            --paper: #f5f2e9;
+            --acid: #d7f45b;
+            --violet: #5740a5;
+            --pink: #f4a8a2;
+            font-family: "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+            color: var(--ink);
+            background: var(--paper);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            min-width: 320px;
+            min-height: 100vh;
+            margin: 0;
+            padding: clamp(1rem, 4vw, 3.5rem);
+            background-image:
+                radial-gradient(#24232312 0.65px, transparent 0.65px),
+                linear-gradient(135deg, #f8f6f0, #eeeadf);
+            background-size: 7px 7px, auto;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        .page {
+            width: min(100%, 1120px);
+            margin: 0 auto;
+        }
+
+        .masthead,
+        .folio,
+        .section-label,
+        .card-index,
+        .footer {
+            font-family: "Courier New", monospace;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .masthead {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.3rem 0 1rem;
+            border-bottom: 1px solid var(--ink);
+        }
+
+        .masthead p,
+        .footer p {
+            margin: 0;
+        }
+
+        .masthead-mark {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+        }
+
+        .mark-dot {
+            width: 0.65rem;
+            height: 0.65rem;
+            border-radius: 50%;
+            background: var(--violet);
+            box-shadow: 0.2rem 0.2rem 0 var(--pink);
+        }
+
+        .hero {
+            position: relative;
+            min-height: 470px;
+            margin-top: 1.3rem;
+            overflow: hidden;
+            padding: clamp(1.5rem, 6vw, 4.5rem);
+            background: var(--acid);
+            border: 1px solid var(--ink);
+            box-shadow: 9px 9px 0 var(--ink);
+        }
+
+        .hero::before,
+        .hero::after {
+            position: absolute;
+            content: "";
+            pointer-events: none;
+        }
+
+        .hero::before {
+            inset: 14px;
+            border: 1px solid #24232348;
+        }
+
+        .hero::after {
+            right: -85px;
+            bottom: -180px;
+            width: 470px;
+            aspect-ratio: 1;
+            border: 1px solid #24232346;
+            border-radius: 50%;
+            box-shadow: 0 0 0 22px #d7f45b, 0 0 0 23px #24232332, 0 0 0 48px #d7f45b,
+                0 0 0 49px #24232324, 0 0 0 76px #d7f45b;
+        }
+
+        .hero-topline {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .folio {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .folio::before {
+            width: 1.7rem;
+            height: 1px;
+            background: currentColor;
+            content: "";
+        }
+
+        .hero-copy {
+            position: relative;
+            z-index: 1;
+            width: min(100%, 760px);
+            margin-top: clamp(3rem, 9vw, 7rem);
+        }
+
+        .kicker {
+            display: inline-block;
+            margin: 0 0 1rem;
+            padding: 0.45rem 0.7rem;
+            color: white;
+            background: var(--violet);
+            font-family: "Courier New", monospace;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            transform: rotate(-2deg);
+        }
+
+        h1 {
+            max-width: 8ch;
+            margin: 0;
+            font-size: clamp(4.5rem, 14vw, 10.5rem);
+            font-weight: 900;
+            letter-spacing: -0.105em;
+            line-height: 0.78;
+        }
+
+        h1 span {
+            display: block;
+            margin-left: 0.58em;
+            color: var(--violet);
+        }
+
+        .hero-note {
+            max-width: 300px;
+            margin: 2rem 0 0 0.3rem;
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+
+        .mood-stamp {
+            position: absolute;
+            z-index: 2;
+            top: 50%;
+            right: clamp(1.5rem, 8vw, 7rem);
+            display: grid;
+            width: clamp(100px, 16vw, 165px);
+            aspect-ratio: 1;
+            place-items: center;
+            border: 1px solid var(--ink);
+            border-radius: 50%;
+            background: var(--pink);
+            box-shadow: 5px 5px 0 var(--violet);
+            font-size: clamp(3rem, 8vw, 6rem);
+            transform: translateY(-30%) rotate(9deg);
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .mood-stamp::after {
+            position: absolute;
+            inset: 7px;
+            border: 1px dashed #24232387;
+            border-radius: inherit;
+            content: "";
+        }
+
+        .mood-caption {
+            position: absolute;
+            right: 0.1rem;
+            bottom: -1.5rem;
+            font-family: "Courier New", monospace;
+            font-size: 0.62rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .favorites {
+            padding: clamp(2.5rem, 6vw, 5rem) 0 3rem;
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-heading h2 {
+            margin: 0;
+            font-size: clamp(1.6rem, 4vw, 2.4rem);
+            letter-spacing: -0.07em;
+        }
+
+        .section-label {
+            color: #77736b;
+            white-space: nowrap;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            border-top: 1px solid var(--ink);
+            border-bottom: 1px solid var(--ink);
+        }
+
+        .card {
+            position: relative;
+            min-height: 210px;
+            padding: 1.25rem 1.4rem 1.7rem;
+            overflow: hidden;
+        }
+
+        .card + .card {
+            border-left: 1px solid var(--ink);
+        }
+
+        .card-index {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #77736b;
+        }
+
+        .card-index span:last-child {
+            color: var(--ink);
+        }
+
+        .card h3 {
+            position: relative;
+            z-index: 1;
+            margin: 2.6rem 0 0.6rem;
+            font-size: clamp(1.35rem, 2.8vw, 2.1rem);
+            letter-spacing: -0.06em;
+            line-height: 1.05;
+        }
+
+        .card p {
+            position: relative;
+            z-index: 1;
+            max-width: 26ch;
+            margin: 0;
+            color: #5e5a54;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .snack::after {
+            position: absolute;
+            right: -1.1rem;
+            bottom: -1.4rem;
+            width: 6rem;
+            aspect-ratio: 1;
+            border: 1px solid var(--ink);
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%, #b7794d 0 12%, #603727 13% 35%, #3b241d 36%);
+            box-shadow: 0 0 0 7px var(--paper), 0 0 0 8px #24232360;
+            content: "";
+        }
+
+        .mood-card {
+            background: var(--pink);
+        }
+
+        .mood-card::after {
+            position: absolute;
+            right: 0.5rem;
+            bottom: -1.9rem;
+            color: #e77e7b;
+            content: "☺";
+            font-size: 8rem;
+            line-height: 1;
+            transform: rotate(12deg);
+        }
+
+        .site-card {
+            background: var(--violet);
+            color: white;
+        }
+
+        .site-card .card-index,
+        .site-card .card-index span:last-child,
+        .site-card p {
+            color: #e8e2ff;
+        }
+
+        .site-card h3 {
+            max-width: 8ch;
+        }
+
+        .site-link {
+            display: inline-block;
+            padding-bottom: 0.2rem;
+            border-bottom: 1px solid currentColor;
+            text-decoration: none;
+            text-underline-offset: 0.2em;
+            transition: color 160ms ease, border-color 160ms ease;
+        }
+
+        .site-link:hover {
+            color: var(--acid);
+            border-color: var(--acid);
+        }
+
+        .site-link:focus-visible {
+            outline: 2px solid var(--acid);
+            outline-offset: 4px;
+        }
+
+        .footer {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 1rem 0 0;
+            color: #77736b;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(-30%) rotate(9deg);
+            }
+
+            50% {
+                transform: translateY(calc(-30% - 9px)) rotate(5deg);
+            }
+        }
+
+        @media (max-width: 700px) {
+            .hero {
+                min-height: 410px;
+            }
+
+            .mood-stamp {
+                top: auto;
+                right: 2rem;
+                bottom: 3.5rem;
+                transform: rotate(9deg);
+            }
+
+            @keyframes float {
+                0%, 100% {
+                    transform: translateY(0) rotate(9deg);
+                }
+
+                50% {
+                    transform: translateY(-9px) rotate(5deg);
+                }
+            }
+
+            .hero-note {
+                max-width: 220px;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .card {
+                min-height: 175px;
+            }
+
+            .card + .card {
+                border-top: 1px solid var(--ink);
+                border-left: 0;
+            }
+
+            .card h3 {
+                margin-top: 1.8rem;
+            }
+        }
+
+        @media (max-width: 430px) {
+            .masthead,
+            .footer {
+                font-size: 0.62rem;
+            }
+
+            .hero {
+                min-height: 450px;
+            }
+
+            .hero-topline {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 0.65rem;
+            }
+
+            .hero-copy {
+                margin-top: 3rem;
+            }
+
+            h1 {
+                font-size: clamp(4rem, 18vw, 5.5rem);
+            }
+
+            .mood-stamp {
+                right: 1.8rem;
+                bottom: 2.5rem;
+                width: 95px;
+                font-size: 3.4rem;
+            }
+
+            .hero-note {
+                max-width: 180px;
+                margin-top: 1.5rem;
+                font-size: 0.9rem;
+            }
+
+            .section-heading {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 0.35rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page">
+        <header class="masthead">
+            <p class="masthead-mark"><span class="mark-dot" aria-hidden="true"></span> Personal index / Hugo Lynch</p>
+            <p>INTR2002 · Fall 2026</p>
+        </header>
+
+        <main>
+            <section class="hero" aria-labelledby="page-title">
+                <div class="hero-topline">
+                    <span class="folio">A small introduction</span>
+                    <span class="folio">No. 01 / 01</span>
+                </div>
+
+                <div class="hero-copy">
+                    <p class="kicker">Filed under: me</p>
+                    <h1 id="page-title">Hugo <span>Lynch.</span></h1>
+                    <p class="hero-note">A few favourite things, collected in one little corner of the internet.</p>
+                </div>
+
+                <div class="mood-stamp" aria-label="Melting face emoji">
+                    <span aria-hidden="true">🫠</span>
+                    <span class="mood-caption">mood / currently</span>
+                </div>
+            </section>
+
+            <section class="favorites" aria-labelledby="favorites-title">
+                <div class="section-heading">
+                    <h2 id="favorites-title">The short list</h2>
+                    <span class="section-label">Three things worth knowing</span>
+                </div>
+
+                <div class="cards">
+                    <article class="card snack">
+                        <div class="card-index"><span>01 — snack</span><span>●</span></div>
+                        <h3>Brookside<br>Chocolates</h3>
+                        <p>A little something sweet.</p>
+                    </article>
+
+                    <article class="card mood-card">
+                        <div class="card-index"><span>02 — mood</span><span>✳</span></div>
+                        <h3>🫠<br>Melting, gracefully.</h3>
+                        <p>The favourite emoji, doing its thing.</p>
+                    </article>
+
+                    <article class="card site-card">
+                        <div class="card-index"><span>03 — website</span><span>↗</span></div>
+                        <h3><a class="site-link" href="https://www.underconsideration.com/brandnew/">Brand New</a></h3>
+                        <p>A favourite corner of the web.</p>
+                    </article>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>Hugo Lynch · Personal index</p>
+            <p>End of page / Thanks for stopping by</p>
+        </footer>
+    </div>
+</body>
+
+</html>
