@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A personal microsite for INTR2002, Fall 2026.">
+  <title>Jingqi Yue — INTR2002</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-stone-50 text-stone-900 antialiased">
+  <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:rounded focus:bg-white focus:px-3 focus:py-2">Skip to content</a>
+
+  <header class="mx-auto flex max-w-3xl items-center justify-between px-6 py-6">
+    <a href="index.html" class="text-sm font-medium underline-offset-4 hover:underline">&larr; INTR2002 cohort</a>
+    <span class="text-sm text-stone-600">Fall 2026</span>
+  </header>
+
+  <main id="main" tabindex="-1" class="focus:outline-none mx-auto max-w-3xl px-6 pb-20">
+    <section class="py-12">
+      <p class="text-sm uppercase tracking-widest text-stone-600">Hello, I am</p>
+      <h1 class="mt-2 text-5xl font-semibold tracking-tight sm:text-6xl">Jingqi Yue</h1>
+      <p class="mt-6 max-w-xl text-lg leading-relaxed text-stone-700">
+        A design student working on Panopie, a shopping idea where independent
+        clothing stores share one bag and one checkout.
+      </p>
+    </section>
+
+    <section aria-labelledby="facts" class="border-t border-stone-300 py-10">
+      <h2 id="facts" class="text-xl font-semibold">Quick facts</h2>
+      <dl class="mt-6 grid gap-4 sm:grid-cols-2">
+        <div class="rounded-lg border border-stone-300 bg-white p-5">
+          <dt class="text-sm text-stone-600">Favourite snack</dt>
+          <dd class="mt-1 text-lg font-medium">Chips</dd>
+        </div>
+        <div class="rounded-lg border border-stone-300 bg-white p-5">
+          <dt class="text-sm text-stone-600">Favourite emoji</dt>
+          <dd class="mt-1 text-lg font-medium"><span aria-hidden="true">🧵</span> Thread</dd>
+        </div>
+        <div class="rounded-lg border border-stone-300 bg-white p-5 sm:col-span-2">
+          <dt class="text-sm text-stone-600">Favourite website</dt>
+          <dd class="mt-1 text-lg font-medium"><a class="underline underline-offset-4 hover:text-stone-600" href="https://www.are.na" target="_blank" rel="noopener">are.na</a></dd>
+        </div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="work" class="border-t border-stone-300 py-10">
+      <h2 id="work" class="text-xl font-semibold">What I am making</h2>
+      <ul class="mt-6 space-y-3 text-stone-700">
+        <li class="flex gap-3"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-stone-900"></span>Panopie: a bag that holds items from many small stores.</li>
+        <li class="flex gap-3"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-stone-900"></span>Visual mockups and a clickable prototype for the shop, product and bag screens.</li>
+        <li class="flex gap-3"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-stone-900"></span>This page, built with Tailwind and published through a pull request.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="border-t border-stone-300 py-8 text-center text-sm text-stone-600">
+    INTR2002 · Fall 2026
+  </footer>
+</body>
+</html>
