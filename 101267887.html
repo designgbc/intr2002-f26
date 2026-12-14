@@ -1,0 +1,302 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Julian Patino | INTR2002</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #18232e;
+            color: #ffffff;
+            font-family: 'Open Sans', sans-serif;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .gold {
+            color: #f4c542;
+        }
+
+        .label {
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .card {
+            padding: 30px;
+            transition: background-color 0.3s;
+        }
+
+        .card:hover {
+            background-color: #304253;
+        }
+
+        .hero-name {
+            font-size: clamp(4rem, 10vw, 9rem);
+            line-height: 0.95;
+            letter-spacing: -3px;
+        }
+
+        .back-link {
+            border: 1px solid #f4c542;
+            padding: 12px 20px;
+            transition: 0.3s;
+        }
+
+        .back-link:hover {
+            background-color: #f4c542;
+            color: #18232e;
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            .hero-content {
+                animation: appear 1s ease both;
+            }
+
+            @keyframes appear {
+                from {
+                    opacity: 0;
+                    transform: translateY(20px);
+                }
+
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="max-w-6xl mx-auto px-6">
+
+        <header class="flex justify-between items-center py-6 border-b border-slate-600">
+
+            <p class="gold label">● JP / Personal Index</p>
+
+            <p class="label text-gray-300">
+                INTR2002 · Fall 2026
+            </p>
+
+        </header>
+
+        <main>
+
+            <!-- Hero section -->
+
+            <section class="hero-content grid md:grid-cols-2 items-center gap-12 py-20">
+
+                <div>
+
+                    <p class="gold label mb-8">
+                        A little introduction
+                    </p>
+
+                    <h1 class="hero-name">
+                        Julian
+                        <span class="gold italic block">
+                            Patino.
+                        </span>
+                    </h1>
+
+                    <p class="text-gray-300 text-lg mt-8 max-w-md leading-relaxed">
+                        Aspiring UX/UI Designer exploring the intersection
+                        of design, technology and adventure.
+                    </p>
+
+                </div>
+
+                <!-- Mountain illustration -->
+
+                <div class="max-w-xs mx-auto w-full">
+
+                    <svg viewBox="0 0 300 360"
+                         xmlns="http://www.w3.org/2000/svg"
+                         role="img"
+                         aria-label="Mountain landscape with a golden sun">
+
+                        <defs>
+                            <clipPath id="landscape">
+                                <rect x="10" y="10" width="280"
+                                      height="340" rx="140"/>
+                            </clipPath>
+                        </defs>
+
+                        <g clip-path="url(#landscape)">
+
+                            <rect width="300" height="360"
+                                  fill="#243646"/>
+
+                            <circle cx="190" cy="110" r="45"
+                                    fill="#f4c542"/>
+
+                            <path d="M-20 280 L105 95 L230 280 Z"
+                                  fill="#526878"/>
+
+                            <path d="M80 290 L205 145 L330 290 Z"
+                                  fill="#82929d"/>
+
+                            <path d="M75 140 L105 95 L140 147 L105 130 Z"
+                                  fill="#dce5eb"/>
+
+                            <path d="M-20 310 L100 220 L170 275 L230 240 L320 310 V360 H-20 Z"
+                                  fill="#18232e"/>
+
+                        </g>
+
+                        <rect x="10" y="10" width="280"
+                              height="340" rx="140"
+                              fill="none" stroke="#f4c542"
+                              stroke-width="2"/>
+
+                        <text x="150" y="315"
+                              fill="#f4c542"
+                              font-size="10"
+                              letter-spacing="3"
+                              text-anchor="middle">
+                            KEEP EXPLORING
+                        </text>
+
+                    </svg>
+
+                </div>
+
+            </section>
+
+            <!-- Personal favourites -->
+
+            <section class="grid md:grid-cols-3 border-y border-slate-600 divide-y md:divide-y-0 md:divide-x divide-slate-600">
+
+                <article class="card">
+
+                    <p class="gold label mb-6">
+                        01 / Favourite Snack
+                    </p>
+
+                    <span class="text-4xl">🍰</span>
+
+                    <h2 class="text-3xl mt-4">
+                        Cheesecake
+                    </h2>
+
+                    <p class="text-gray-400 text-sm mt-3">
+                        Always a good choice.
+                    </p>
+
+                </article>
+
+                <article class="card">
+
+                    <p class="gold label mb-6">
+                        02 / Favourite Emoji
+                    </p>
+
+                    <span class="text-4xl">😎</span>
+
+                    <h2 class="text-3xl mt-4">
+                        Cool Face
+                    </h2>
+
+                    <p class="text-gray-400 text-sm mt-3">
+                        Keeping things cool.
+                    </p>
+
+                </article>
+
+                <article class="card">
+
+                    <p class="gold label mb-6">
+                        03 / Favourite Website
+                    </p>
+
+                    <span class="text-4xl">📍</span>
+
+                    <h2 class="text-3xl mt-4">
+                        <a href="https://maps.google.com"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="hover:text-yellow-400">
+                            Google Maps ↗
+                        </a>
+                    </h2>
+
+                    <p class="text-gray-400 text-sm mt-3">
+                        Discovering new places and planning adventures.
+                    </p>
+
+                </article>
+
+            </section>
+
+            <!-- About me -->
+
+            <section id="about" class="grid md:grid-cols-3 gap-10 py-24">
+
+                <div>
+                    <p class="gold label">About Me</p>
+                </div>
+
+                <div class="md:col-span-2">
+
+                    <h2 class="text-4xl md:text-5xl leading-tight mb-8">
+                        Design, technology
+                        <span class="gold italic">
+                            and exploration.
+                        </span>
+                    </h2>
+
+                    <p class="text-gray-300 leading-relaxed">
+                        I am an Interaction Design student at George
+                        Brown College, based in Toronto. I enjoy
+                        learning about user experience, web development
+                        and digital interfaces.
+                    </p>
+
+                    <p class="text-gray-300 leading-relaxed mt-5">
+                        Outside of design, I enjoy running, hiking,
+                        travelling and discovering new places.
+                    </p>
+
+                </div>
+
+            </section>
+
+        </main>
+
+        <footer class="border-t border-slate-600 py-8 flex flex-wrap justify-between items-center gap-6">
+
+            <p class="gold label">
+                Julian Patino · 2026
+            </p>
+
+            <a href="index.html" class="back-link text-sm">
+                ← Back to cohort
+            </a>
+
+        </footer>
+
+    </div>
+
+</body>
+</html>
